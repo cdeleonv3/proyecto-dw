@@ -1,10 +1,17 @@
 {% load static %}
 <header class="main-header">
+  <link href="{% static 'css/styles.css' %}" rel="stylesheet">
   <nav class="navbar">
-    <div class="container-fluid d-flex justify-content-end">
+    <div class="container-fluid d-flex justify-content-between">
+
+      <button class="btn btn-acento" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarIzquierdo">
+        ☰ Menú
+      </button>
+      
       <a class="navbar-brand" href="#">
         <img src="{% static 'img/logo.jpg' %}" alt="Logo" class="logo-header">
       </a>
+
     </div>
   </nav>
 </header>

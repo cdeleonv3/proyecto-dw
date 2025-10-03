@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Bienvenido{% endblock %}
+
+{% block content %}
+  <div class="text-center py-5">
+    <h1>Bienvenido a Mi Proyecto</h1>
+    <p class="lead">Este es el inicio de la aplicación utilizando una estructura de directorios diferente para templates y vistas diferente.</p>
+    {% comment %} <a href="{% url 'customer_list' %}" class="btn btn-acento">Ver Clientes</a> {% endcomment %}
+  </div>
+{% endblock %}

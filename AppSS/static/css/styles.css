@@ -2,6 +2,7 @@
     /* BASE */
     --color-blanco: #ffffff;
     --color-negro: #000000;
+    --color-dorado: #d4af37;
 
     /* Paleta de colores */
     --color-primario: #000000;
@@ -24,7 +25,29 @@
 /* Estilos header */
 .main-header .navbar {
     background-color: var(--color-primario);
+    color: var(--color-blanco);
     padding: 0.5rem 1rem;
+}
+
+.main-header .navbar .nav-link,
+.main-header .navbar-brand {
+    color: var(--color-blanco);
+}
+
+.main-header .navbar .nav-link:hover {
+    color: var(--color-dorado);
+}
+
+
+.btn-acento {
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+    border: none;
+}
+
+.btn-acento:hover {
+    background-color: darken(var(--color-dorado), 10%);
+    color: var(--color-blanco);
 }
 
 .logo-header {
@@ -39,4 +62,35 @@
     background-color: var(--color-secundario);
     color: white;
     font-family: var(--fuente-secundaria);
+}
+
+/* Sidebar */
+.offcanvas-end {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    width: 280px;
+    /* ancho del sidebar */
+}
+
+.offcanvas-header {
+    background-color: var(--color-primario);
+    color: white;
+}
+
+.offcanvas-body .nav-link {
+    color: var(--color-texto);
+    padding: 0.5rem 0;
+}
+
+.offcanvas-body .nav-link:hover {
+    color: var(--color-acento);
+}
+
+/* Botón que abre el sidebar en la izquierda */
+.toggle-sidebar {
+    background-color: var(--color-acento);
+    color: #000;
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
 }
