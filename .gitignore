@@ -1,1 +1,4 @@
 venv/
+._*
+__pycache__/
+*.pyc
