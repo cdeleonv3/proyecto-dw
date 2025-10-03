@@ -23,6 +23,7 @@ class CategoryModel(models.Model):
 class ProductModel(models.Model):
     nombre = models.CharField(max_length=200)
     descripcion = models.TextField(blank=True, null=True)
+    # Agregar precio de compra
     precio = models.DecimalField(max_digits=10, decimal_places=2, default=0.00)
     categoria = models.ForeignKey(CategoryModel, on_delete=models.CASCADE)
     created_at = models.DateTimeField(auto_now_add=True)

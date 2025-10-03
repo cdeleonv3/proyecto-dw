@@ -1,0 +1,42 @@
+:root {
+    /* BASE */
+    --color-blanco: #ffffff;
+    --color-negro: #000000;
+
+    /* Paleta de colores */
+    --color-primario: #000000;
+    /* Azul Bootstrap por defecto */
+    --color-secundario: #6c757d;
+    /* Gris Bootstrap */
+    --color-acento: #ffc107;
+    /* Amarillo (ejemplo) */
+    --color-fondo: #f8f9fa;
+    --color-texto: #212529;
+
+    /* Tipografía */
+    --fuente-principal: 'Roboto', sans-serif;
+    --fuente-secundaria: 'Merriweather', serif;
+
+    /* Espaciados */
+    --padding-seccion: 2rem;
+}
+
+/* Estilos header */
+.main-header .navbar {
+    background-color: var(--color-primario);
+    padding: 0.5rem 1rem;
+}
+
+.logo-header {
+    height: 50px;
+    /* ajusta al tamaño de tu logo */
+    max-width: 150px;
+    object-fit: contain;
+}
+
+/* Estilos footer */
+.main-footer {
+    background-color: var(--color-secundario);
+    color: white;
+    font-family: var(--fuente-secundaria);
+}
