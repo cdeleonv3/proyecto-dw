@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load custom_tags %}
+
+
+{% block title %}Lista{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2>Listado de {{ model_name|default:"Registros" }}</h2>
+  <a href="{% url create_url %}" class="btn btn-acento">➕ Nuevo</a>
+</div>
+
+<table class="table table-dark table-striped">
+  <thead>
+    <tr>
+      {% for field in fields %}
+        <th>{{ field|capfirst }}</th>
+      {% endfor %}
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for obj in object_list %}
+      <tr>
+        {% for field in fields %}
+          <td>{{ obj|get_field:field }}</td>
+        {% endfor %}
+        <td>
+          <a href="{% url update_url obj.pk %}" class="btn btn-sm btn-primary">✏️ Editar</a>
+          <a href="{% url delete_url obj.pk %}" class="btn btn-sm btn-danger">🗑 Eliminar</a>
+        </td>
+      </tr>
+    {% empty %}
+      <tr>
+        <td colspan="{{ fields|length|add:'1' }}">No hay registros</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

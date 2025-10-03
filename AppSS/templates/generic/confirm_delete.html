@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Eliminar {{ model_name }}{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm p-4">
+  <h2 class="mb-3">¿Eliminar {{ model_name }}?</h2>
+  <p>Estás a punto de eliminar el registro:  
+     <strong>{{ object }}</strong>
+  </p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">🗑 Confirmar eliminación</button>
+    <a href="{% url list_url %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

@@ -11,6 +11,11 @@ class PaymentMethodListView(ListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['title'] = 'Lista de Métodos de Pago'
+        context['fields'] = ['id', 'nombre']
+        context['model_name'] = 'payment_methods'
+        context['create_url'] = 'payment_method_create'
+        context['update_url'] = 'payment_method_update'
+        context['delete_url'] = 'payment_method_delete'
         return context
     
 class PaymentMethodCreateView(CreateView):
@@ -21,6 +26,8 @@ class PaymentMethodCreateView(CreateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['title'] = 'Crear Nuevo Método de Pago'
+        context['model_name'] = 'payment_methods'
+        context['list_url'] = 'payment_method_list'
         return context
     
 class PaymentMethodUpdateView(UpdateView):
@@ -31,6 +38,8 @@ class PaymentMethodUpdateView(UpdateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['title'] = 'Actualizar Método de Pago'
+        context['model_name'] = 'payment_methods'
+        context['list_url'] = 'payment_method_list'
         return context
     
 class PaymentMethodDeleteView(DeleteView):
@@ -40,4 +49,6 @@ class PaymentMethodDeleteView(DeleteView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['title'] = 'Eliminar Método de Pago'
+        context['model_name'] = 'payment_methods'
+        context['list_url'] = 'payment_method_list'
         return context

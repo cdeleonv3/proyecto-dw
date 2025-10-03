@@ -11,6 +11,11 @@ class SaleItemListView(ListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['title'] = 'Lista de Items de Venta'
+        context['fields'] = ['id', 'sale', 'product', 'cantidad', 'precio']
+        context['model_name'] = 'sale_items'
+        context['create_url'] = 'sale_item_create'
+        context['update_url'] = 'sale_item_update'
+        context['delete_url'] = 'sale_item_delete'
         return context
     
 class SaleItemCreateView(CreateView):
@@ -21,6 +26,8 @@ class SaleItemCreateView(CreateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['title'] = 'Crear Nuevo Item de Venta'
+        context['model_name'] = 'sale_items'
+        context['list_url'] = 'sale_item_list'
         return context
     
 class SaleItemUpdateView(UpdateView):
@@ -31,6 +38,8 @@ class SaleItemUpdateView(UpdateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['title'] = 'Actualizar Item de Venta'
+        context['model_name'] = 'sale_items'
+        context['list_url'] = 'sale_item_list'
         return context
     
 class SaleItemDeleteView(DeleteView):
@@ -40,4 +49,6 @@ class SaleItemDeleteView(DeleteView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['title'] = 'Eliminar Item de Venta'
+        context['model_name'] = 'sale_items'
+        context['list_url'] = 'sale_item_list'
         return context

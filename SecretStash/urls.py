@@ -16,9 +16,17 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from AppSS.views import home
+from AppSS.views import *
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', home, name='home'),
+    path('categories/', CategoryListView.as_view(), name='category_list'),
+    path('categories/create/', CategoryCreateView.as_view(), name='category_create'),
+    path('categories/update/<int:pk>/', CategoryUpdateView.as_view(), name='category_update'),
+    path('categories/delete/<int:pk>/', CategoryDeleteView.as_view(), name='category_delete'),
+    path('customers/', CustomerListView.as_view(), name='customer_list'),
+    path('customers/create/', CustomerCreateView.as_view(), name='customer_create'),
+    path('customers/update/<int:pk>/', CustomerUpdateView.as_view(), name='customer_update'),
+    path('customers/delete/<int:pk>/', CustomerDeleteView.as_view(), name='customer_delete'),
 ]

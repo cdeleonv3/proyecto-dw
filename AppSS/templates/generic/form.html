@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}{% if object %}Editar{% else %}Nuevo{% endif %}{% endblock %}
+
+{% block content %}
+<h2>{% if object %}Editar {{ model_name }}{% else %}Nuevo {{ model_name }}{% endif %}</h2>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn btn-acento">💾 Guardar</button>
+  <a href="{% url list_url %}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

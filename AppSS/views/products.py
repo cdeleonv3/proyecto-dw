@@ -11,6 +11,11 @@ class ProductListView(ListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['title'] = 'Lista de Productos'
+        context['fields'] = ['id', 'nombre', 'descripcion', 'precio', 'categoria']
+        context['model_name'] = 'products'
+        context['create_url'] = 'product_create'
+        context['update_url'] = 'product_update'
+        context['delete_url'] = 'product_delete'
         return context
     
 class ProductCreateView(CreateView):
@@ -21,6 +26,8 @@ class ProductCreateView(CreateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['title'] = 'Crear Nuevo Producto'
+        context['model_name'] = 'products'
+        context['list_url'] = 'product_list'
         return context
     
 class ProductUpdateView(UpdateView):
@@ -31,6 +38,8 @@ class ProductUpdateView(UpdateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['title'] = 'Actualizar Producto'
+        context['model_name'] = 'products'
+        context['list_url'] = 'product_list'
         return context
     
 class ProductDeleteView(DeleteView):
@@ -40,4 +49,6 @@ class ProductDeleteView(DeleteView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['title'] = 'Eliminar Producto'
+        context['model_name'] = 'products'
+        context['list_url'] = 'product_list'
         return context
